@@ -1,0 +1,195 @@
+% commands.tex
+
+% ---------------- Packages ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % bold small caps on the cover page
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{comment}
+\usepackage{environ}
+\usepackage{mdframed}
+\usepackage[shortlabels]{enumitem}
+\usepackage{listings}
+% \usepackage{circuitikz}     % uncomment if you need circuit diagrams
+\geometry{margin=1in}
+\graphicspath{{figures/}}
+
+% ---------------- Course Info (edit here only) ----------------
+\newcommand{\studentname}{Peter Leong}
+\newcommand{\coursecode}{ABC123}
+\newcommand{\coursename}{COURSE NAME}
+\newcommand{\doctitle}{Course Review}   % override in main.tex, e.g. Problem Set 12
+
+\title{Course Notes}
+\author{\studentname}
+\date{\today}
+
+% ---------------- Hyperref (load late) ----------------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    bookmarksnumbered=true,
+    pdftitle={\coursecode\ \coursename},
+    pdfauthor={\studentname},
+}
+\usepackage[capitalise, noabbrev]{cleveref}   % must come after hyperref
+
+% ---------------- Equation numbering ----------------
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+% ---------------- Code listings ----------------
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black},
+    commentstyle=\color{gray},
+    frame=single,
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+}
+
+% ---------------- Captions ----------------
+\captionsetup{font=small, labelfont=bf}
+
+% ---------------- Math Shortcuts: sets ----------------
+\newcommand{\doubleR}{\mathbb{R}}
+\newcommand{\doubleC}{\mathbb{C}}
+\newcommand{\doubleZ}{\mathbb{Z}}
+\newcommand{\doubleQ}{\mathbb{Q}}
+\newcommand{\doubleN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\bigO}{\ensuremath{\mathcal{O}}}
+
+% ---------------- Math Shortcuts: delimiters and operators ----------------
+% Starred versions scale: \abs*{\frac{a}{b}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\ip}{\langle}{\rangle}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+\DeclarePairedDelimiter{\paren}{(}{)}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\eval}[2]{\left.#1\right|_{#2}}
+
+% ---------------- Text shortcuts and draft toggle ----------------
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\eg}{\textit{e.g.}\ }
+\newcommand{\etc}{\textit{etc.}\ }
+
+\newif\ifdraft
+\drafttrue   % change to \draftfalse to hide all \todo notes
+\newcommand{\todo}[1]{\ifdraft\textcolor{red}{\textbf{TODO: #1}}\fi}
+
+% ---------------- Problem Set Environments ----------------
+% Usage: \begin{problem}{1} ... \end{problem}   (or \begin{problem}[Question]{1})
+% Starts a new page, adds a TOC entry, creates the hyperlink anchor,
+% sets the page header, and numbers equations per problem (1.1, 1.2, ...).
+\newenvironment{problem}[2][Problem]{%
+  \clearpage
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{#1 #2}%
+  \markboth{#1 #2}{#1 #2}%
+  \begin{mdframed}[backgroundcolor=gray!20]
+  \textbf{#1 #2}\\
+}{%
+  \end{mdframed}
+}
+
+\newenvironment{solution}{%
+  \par\textbf{Solution}\par\vspace{0.5em}
+}{%
+  \par
+}
+
+% ---------------- Steps and Pair Table ----------------
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=\textbf{Step \arabic*.}, leftmargin=*, itemsep=2pt}
+
+% \begin{pairtable} $x(t)$ & $X(j\omega)$ \\ ... \end{pairtable}
+\newenvironment{pairtable}{%
+  \par\medskip\centering\renewcommand{\arraystretch}{1.6}%
+  \begin{tabular}{@{}cc@{}}
+  \toprule
+  \textbf{Time domain} & \textbf{Frequency domain} \\
+  \midrule
+}{%
+  \\ \bottomrule
+  \end{tabular}\par\medskip
+}
+
+% ---------------- Cover Page ----------------
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\newcommand{\coverpage}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \scshape
+    \fontsize{12}{14.4}\selectfont
+    \vspace*{1.5in}
+
+    {\bfseries \doctitle \par}
+    \vspace{0.5em}
+    {\coursecode: \coursename \par}
+    \vspace{1in}
+
+    {\studentname \par}
+    {University of Toronto \par}
+    {Faculty of Applied Science and Engineering \par}
+    {Division of Engineering Science \par}
+    {Last Updated: \today \par}
+
+    \vspace{1in}
+  \end{titlepage}
+}
+
+% ---------------- Page Headers ----------------
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\studentname}
+\rhead{\coursecode}
+\chead{\textbf{\leftmark}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------------- Table of Contents ----------------
+\setcounter{tocdepth}{2}   % sections + subsections
