@@ -21,5 +21,3 @@ review.tex                  # root: cover page, TOC, \input of each section
 02_section_name.tex
 02_section_name/
 ```
-
-Subfiles contain no preamble. Packages and macros go in `commands.tex`.
