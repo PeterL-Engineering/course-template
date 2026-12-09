@@ -110,7 +110,6 @@
 }
 
 % ---------------- Page Headers ----------------
-% Center header shows the current section title (without its number)
 \renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}
@@ -118,6 +117,7 @@
 \lhead{\studentname}
 \rhead{\coursecode}
 \chead{\textbf{\leftmark}}
+\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
 % ---------------- Table of Contents ----------------
